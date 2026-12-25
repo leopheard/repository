@@ -46,7 +46,7 @@ print(root.attrib['id'], root.attrib['version'])
     rm -rf "$STAGE_DIR"
 
     # Append addon.xml (minus its XML declaration line) to combined addons.xml
-    sed '/^<\?xml/d' "$SRC_DIR/addon.xml" >> "$REPO_DIR/addons.xml"
+    sed -e 's/\r$//' -e '/^[[:space:]]*<?xml/d' "$SRC_DIR/addon.xml" >> "$REPO_DIR/addons.xml"
     echo "" >> "$REPO_DIR/addons.xml"
 done
 
